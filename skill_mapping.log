@@ -1,0 +1,416 @@
+2026-05-30 14:25:18,432 - WARNING - No direct inference profile found for 'anthropic.claude-sonnet-4-5-20250929-v1:0'. Falling back to available profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0'.
+2026-05-30 14:25:18,433 - INFO - Using Bedrock inference profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0' for model 'anthropic.claude-sonnet-4-5-20250929-v1:0'.
+2026-05-30 14:25:18,433 - INFO - ✅ AWS Bedrock client initialized | Region: us-east-1
+2026-05-30 14:25:18,433 - INFO -    Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 14:25:18,437 - INFO - Cache loaded: 1010 entries
+2026-05-30 14:25:18,438 - INFO - ======================================================================
+2026-05-30 14:25:18,438 - INFO - GenAI JSC → Pluralsight Skills Mapping Pipeline
+2026-05-30 14:25:18,439 - INFO - Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 14:25:18,439 - INFO - ======================================================================
+2026-05-30 14:25:18,440 - WARNING - Configured source not found, using fallback: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 14:25:18,440 - INFO - Source: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 14:25:18,480 - WARNING - Requested sheet 'NewGenAI JSC' not found. Using matching sheet: 'NewGenAI JSC '
+2026-05-30 14:25:18,584 - INFO - Loaded 1010 records
+2026-05-30 14:25:18,588 - INFO - [1/62] Backend Engineer | Skill cluster 1
+2026-05-30 14:25:19,590 - INFO - [2/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AWS
+2026-05-30 14:25:20,591 - INFO - [3/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AZURE
+2026-05-30 14:25:21,593 - INFO - [4/62] Data engineer | GENAI-DATA-ENGG-SERVICES-GCP
+2026-05-30 14:25:22,596 - INFO - [5/62] DevOps Engineer | DEVOPS-AGENTIC-GENAI
+2026-05-30 14:25:23,598 - INFO - [6/62] DevOps Engineer | DEVOPS-AWS-GENAI
+2026-05-30 14:25:24,599 - INFO - [7/62] DevOps Engineer | DEVOPS-AZURE-GENAI
+2026-05-30 14:25:25,601 - INFO - [8/62] DevOps Engineer | DEVOPS-GCP-GENAI
+2026-05-30 14:25:26,605 - INFO - [9/62] DevOps Engineer | DEVOPS-GITHUB-GENAI
+2026-05-30 14:25:27,607 - INFO - [10/62] DevOps Engineer | DEVOPS-K8S-IAC-GENAI
+2026-05-30 14:25:28,608 - INFO - [11/62] Enterprise architect | AI-CHANGE-ARCHITECTECTURE
+2026-05-30 14:25:29,610 - INFO - [12/62] Enterprise architect | GENAI-Platform Architecture
+2026-05-30 14:25:30,613 - INFO - [13/62] Enterprise architect | GenAI-Enterprise-Architecture-Cloud Native
+2026-05-30 14:25:31,615 - INFO - [14/62] Gen AI Engineer | GENAI-BACKEND-DEV-AWS
+2026-05-30 14:25:34,617 - INFO - [15/62] Gen AI Engineer | GENAI-BACKEND-DEV-AZURE
+2026-05-30 14:25:36,623 - INFO - [16/62] Gen AI Engineer | GENAI-BACKEND-DEV-GCP
+2026-05-30 14:25:37,625 - INFO - [17/62] Gen AI Engineer | GENAI-ENGINEERING-CLOUD NATIVE
+2026-05-30 14:25:38,626 - INFO - [18/62] Gen AI Engineer | GENAI-FRONTEND-CLOUD NATIVE
+2026-05-30 14:25:39,629 - INFO - [19/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AWS
+2026-05-30 14:25:41,632 - INFO - [20/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AZURE
+2026-05-30 14:25:42,635 - INFO - [21/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AWS
+2026-05-30 14:25:45,647 - INFO - [22/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AZURE
+2026-05-30 14:25:47,665 - INFO - [23/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-GCP
+2026-05-30 14:25:48,668 - INFO - [24/62] Gen AI Engineer | GENAI-MODEL-ENGG-CLOUDNATIVE
+2026-05-30 14:25:49,672 - INFO - [25/62] Information / data architect | GENAI-DATA-ENGG-OLTP-TECH-ARCHITECTURE
+2026-05-30 14:25:50,675 - INFO - [26/62] Integration engineer | .NET-GenAI-Integration
+2026-05-30 14:25:52,677 - INFO - [27/62] Integration engineer | Java-GenAI-Integration
+2026-05-30 14:25:54,681 - INFO - [28/62] Integration engineer | Kafka-Developer-GenAI-Integration
+2026-05-30 14:25:56,684 - INFO - [29/62] Integration engineer | Kafka-Platform-GenAI-Integration
+2026-05-30 14:25:58,687 - INFO - [30/62] Integration engineer | Node JS-GenAI-Integration
+2026-05-30 14:26:00,691 - INFO - [31/62] Integration engineer | Python-GenAI-Integration
+2026-05-30 14:26:02,694 - INFO - [32/62] Job Name | Skill Cluster Name
+2026-05-30 14:26:03,696 - INFO - [33/62] Mainframe engineer | GENAI-MAINFRAME ENGINEER
+2026-05-30 14:26:04,698 - INFO - [34/62] Site reliability engineer (SRE) | DEVOPS-SRE-GENAI
+2026-05-30 14:26:05,702 - INFO - [35/62] Solution architect | DEVOPS-SOLN-ARCHITECTURE-GENAI
+2026-05-30 14:26:06,706 - INFO - [36/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AWS
+2026-05-30 14:26:08,709 - INFO - [37/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AZURE
+2026-05-30 14:26:10,712 - INFO - [38/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-GCP
+2026-05-30 14:26:11,714 - INFO - [39/62] Solution architect | GenAI-Integration-Solution-Architecture
+2026-05-30 14:26:13,718 - INFO - [40/62] Technical architect | .NET-GenAI-Integration-Architecture
+2026-05-30 14:26:15,721 - INFO - [41/62] Technical architect | DEVOPS-AGENTIC-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:16,725 - INFO - [42/62] Technical architect | DEVOPS-AWS-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:17,727 - INFO - [43/62] Technical architect | DEVOPS-AZURE-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:18,729 - INFO - [44/62] Technical architect | DEVOPS-GCP-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:19,733 - INFO - [45/62] Technical architect | DEVOPS-GITHUB-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:20,735 - INFO - [46/62] Technical architect | DEVOPS-K8S-IAC-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:21,739 - INFO - [47/62] Technical architect | DEVOPS-SRE-TECH-ARCHITECTURE-GENAI
+2026-05-30 14:26:22,766 - INFO - [48/62] Technical architect | GENAI-MAINFRAME-TECH-ARCHITECTURE
+2026-05-30 14:26:23,829 - INFO - [49/62] Technical architect | Java-GenAI-Integration-Architecture
+2026-05-30 14:26:25,831 - INFO - [50/62] Technical architect | Node JS-GenAI-Integration-Architecture
+2026-05-30 14:26:27,833 - INFO - [51/62] Technical architect | Python-GenAI-Integration-Architecture
+2026-05-30 14:26:29,837 - INFO - [52/62] Test Architect | AI-AUTOMATION-TEST-ARCHITECTURE
+2026-05-30 14:26:30,845 - INFO - [53/62] Test Architect | AI-LED-PERFORMANCE-ARCHITECTURE
+2026-05-30 14:26:31,848 - INFO - [54/62] Test Architect | AI-Trust Assurance-Engineering
+2026-05-30 14:26:32,854 - INFO - [55/62] Test engineer | AI-LED-PERFORMANCE-ENGINEERING
+2026-05-30 14:26:33,858 - INFO - [56/62] Test specialist | AI-LED-PERFORMANCE-SPECIALIST
+2026-05-30 14:26:34,859 - INFO - [57/62] ​AI Assurance Engineer | LLM-APPLICATION-TRUST-ASSURANCE
+2026-05-30 14:26:35,867 - INFO - [58/62] ​AI Assurance Engineer | RAG- LLM Evaluation-Engineering
+2026-05-30 14:26:36,872 - INFO - [59/62] ​AI Legal and Compliance Specialist | AI-Trust Assurance-Governance
+2026-05-30 14:26:37,875 - INFO - [60/62] ​Automation Engineer | AGENTIC-AI-AUTOMATION-ENGINEERING
+2026-05-30 14:26:38,876 - INFO - [61/62] ​Automation Engineer | AI Automation Engineering
+2026-05-30 14:26:39,883 - INFO - [62/62] ​Automation Engineer | AI-AUTOMATION-QUALITY-ENGINEERING
+2026-05-30 14:26:42,156 - INFO - Excel file saved: ./output/20260530_142641_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 14:26:42,165 - INFO - Output File: ./output/20260530_142641_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 14:26:42,167 - INFO - Total Records: 1010
+2026-05-30 14:26:42,169 - INFO - API Calls: 0
+2026-05-30 14:26:42,170 - INFO - Total Tokens: 0
+2026-05-30 14:26:42,170 - INFO - Time Elapsed: 83.73 seconds
+2026-05-30 15:13:47,442 - WARNING - No direct inference profile found for 'anthropic.claude-sonnet-4-5-20250929-v1:0'. Falling back to available profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0'.
+2026-05-30 15:13:47,442 - INFO - Using Bedrock inference profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0' for model 'anthropic.claude-sonnet-4-5-20250929-v1:0'.
+2026-05-30 15:13:47,443 - INFO - ✅ AWS Bedrock client initialized | Region: us-east-1
+2026-05-30 15:13:47,444 - INFO -    Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:13:47,446 - INFO - Cache loaded: 1010 entries
+2026-05-30 15:13:47,447 - INFO - ======================================================================
+2026-05-30 15:13:47,447 - INFO - GenAI JSC → Pluralsight Skills Mapping Pipeline
+2026-05-30 15:13:47,447 - INFO - Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:13:47,448 - INFO - ======================================================================
+2026-05-30 15:13:47,448 - WARNING - Configured source not found, using fallback: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:13:47,449 - INFO - Source: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:13:47,473 - WARNING - Requested sheet 'NewGenAI JSC' not found. Using matching sheet: 'NewGenAI JSC '
+2026-05-30 15:13:47,571 - INFO - Loaded 1010 records
+2026-05-30 15:13:47,573 - INFO - [1/62] Backend Engineer | Skill cluster 1
+2026-05-30 15:13:48,576 - INFO - [2/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AWS
+2026-05-30 15:13:49,578 - INFO - [3/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AZURE
+2026-05-30 15:13:50,579 - INFO - [4/62] Data engineer | GENAI-DATA-ENGG-SERVICES-GCP
+2026-05-30 15:13:51,580 - INFO - [5/62] DevOps Engineer | DEVOPS-AGENTIC-GENAI
+2026-05-30 15:13:52,583 - INFO - [6/62] DevOps Engineer | DEVOPS-AWS-GENAI
+2026-05-30 15:13:53,586 - INFO - [7/62] DevOps Engineer | DEVOPS-AZURE-GENAI
+2026-05-30 15:13:54,590 - INFO - [8/62] DevOps Engineer | DEVOPS-GCP-GENAI
+2026-05-30 15:13:55,590 - INFO - [9/62] DevOps Engineer | DEVOPS-GITHUB-GENAI
+2026-05-30 15:13:56,592 - INFO - [10/62] DevOps Engineer | DEVOPS-K8S-IAC-GENAI
+2026-05-30 15:13:57,593 - INFO - [11/62] Enterprise architect | AI-CHANGE-ARCHITECTECTURE
+2026-05-30 15:13:58,600 - INFO - [12/62] Enterprise architect | GENAI-Platform Architecture
+2026-05-30 15:13:59,661 - INFO - [13/62] Enterprise architect | GenAI-Enterprise-Architecture-Cloud Native
+2026-05-30 15:14:00,665 - INFO - [14/62] Gen AI Engineer | GENAI-BACKEND-DEV-AWS
+2026-05-30 15:14:03,669 - INFO - [15/62] Gen AI Engineer | GENAI-BACKEND-DEV-AZURE
+2026-05-30 15:14:05,671 - INFO - [16/62] Gen AI Engineer | GENAI-BACKEND-DEV-GCP
+2026-05-30 15:14:06,672 - INFO - [17/62] Gen AI Engineer | GENAI-ENGINEERING-CLOUD NATIVE
+2026-05-30 15:14:07,676 - INFO - [18/62] Gen AI Engineer | GENAI-FRONTEND-CLOUD NATIVE
+2026-05-30 15:14:08,678 - INFO - [19/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AWS
+2026-05-30 15:14:10,681 - INFO - [20/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AZURE
+2026-05-30 15:14:11,682 - INFO - [21/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AWS
+2026-05-30 15:14:14,687 - INFO - [22/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AZURE
+2026-05-30 15:14:16,689 - INFO - [23/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-GCP
+2026-05-30 15:14:17,691 - INFO - [24/62] Gen AI Engineer | GENAI-MODEL-ENGG-CLOUDNATIVE
+2026-05-30 15:14:18,693 - INFO - [25/62] Information / data architect | GENAI-DATA-ENGG-OLTP-TECH-ARCHITECTURE
+2026-05-30 15:14:19,695 - INFO - [26/62] Integration engineer | .NET-GenAI-Integration
+2026-05-30 15:14:21,699 - INFO - [27/62] Integration engineer | Java-GenAI-Integration
+2026-05-30 15:14:23,701 - INFO - [28/62] Integration engineer | Kafka-Developer-GenAI-Integration
+2026-05-30 15:14:25,703 - INFO - [29/62] Integration engineer | Kafka-Platform-GenAI-Integration
+2026-05-30 15:14:27,706 - INFO - [30/62] Integration engineer | Node JS-GenAI-Integration
+2026-05-30 15:14:29,711 - INFO - [31/62] Integration engineer | Python-GenAI-Integration
+2026-05-30 15:14:31,718 - INFO - [32/62] Job Name | Skill Cluster Name
+2026-05-30 15:14:32,721 - INFO - [33/62] Mainframe engineer | GENAI-MAINFRAME ENGINEER
+2026-05-30 15:14:33,723 - INFO - [34/62] Site reliability engineer (SRE) | DEVOPS-SRE-GENAI
+2026-05-30 15:14:34,725 - INFO - [35/62] Solution architect | DEVOPS-SOLN-ARCHITECTURE-GENAI
+2026-05-30 15:14:35,729 - INFO - [36/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AWS
+2026-05-30 15:14:37,730 - INFO - [37/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AZURE
+2026-05-30 15:14:39,733 - INFO - [38/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-GCP
+2026-05-30 15:14:40,735 - INFO - [39/62] Solution architect | GenAI-Integration-Solution-Architecture
+2026-05-30 15:14:42,738 - INFO - [40/62] Technical architect | .NET-GenAI-Integration-Architecture
+2026-05-30 15:14:44,741 - INFO - [41/62] Technical architect | DEVOPS-AGENTIC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:45,744 - INFO - [42/62] Technical architect | DEVOPS-AWS-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:46,746 - INFO - [43/62] Technical architect | DEVOPS-AZURE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:47,748 - INFO - [44/62] Technical architect | DEVOPS-GCP-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:48,750 - INFO - [45/62] Technical architect | DEVOPS-GITHUB-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:49,753 - INFO - [46/62] Technical architect | DEVOPS-K8S-IAC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:50,755 - INFO - [47/62] Technical architect | DEVOPS-SRE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:14:51,756 - INFO - [48/62] Technical architect | GENAI-MAINFRAME-TECH-ARCHITECTURE
+2026-05-30 15:14:52,760 - INFO - [49/62] Technical architect | Java-GenAI-Integration-Architecture
+2026-05-30 15:14:54,765 - INFO - [50/62] Technical architect | Node JS-GenAI-Integration-Architecture
+2026-05-30 15:14:56,769 - INFO - [51/62] Technical architect | Python-GenAI-Integration-Architecture
+2026-05-30 15:14:58,777 - INFO - [52/62] Test Architect | AI-AUTOMATION-TEST-ARCHITECTURE
+2026-05-30 15:14:59,781 - INFO - [53/62] Test Architect | AI-LED-PERFORMANCE-ARCHITECTURE
+2026-05-30 15:15:00,783 - INFO - [54/62] Test Architect | AI-Trust Assurance-Engineering
+2026-05-30 15:15:01,785 - INFO - [55/62] Test engineer | AI-LED-PERFORMANCE-ENGINEERING
+2026-05-30 15:15:02,786 - INFO - [56/62] Test specialist | AI-LED-PERFORMANCE-SPECIALIST
+2026-05-30 15:15:03,788 - INFO - [57/62] ​AI Assurance Engineer | LLM-APPLICATION-TRUST-ASSURANCE
+2026-05-30 15:15:04,790 - INFO - [58/62] ​AI Assurance Engineer | RAG- LLM Evaluation-Engineering
+2026-05-30 15:15:05,795 - INFO - [59/62] ​AI Legal and Compliance Specialist | AI-Trust Assurance-Governance
+2026-05-30 15:15:06,797 - INFO - [60/62] ​Automation Engineer | AGENTIC-AI-AUTOMATION-ENGINEERING
+2026-05-30 15:15:07,799 - INFO - [61/62] ​Automation Engineer | AI Automation Engineering
+2026-05-30 15:15:08,807 - INFO - [62/62] ​Automation Engineer | AI-AUTOMATION-QUALITY-ENGINEERING
+2026-05-30 15:15:10,211 - INFO - Excel file saved: ./output/20260530_151509_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:15:10,217 - INFO - Output File: ./output/20260530_151509_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:15:10,219 - INFO - Total Records: 1010
+2026-05-30 15:15:10,221 - INFO - API Calls: 0
+2026-05-30 15:15:10,222 - INFO - Total Tokens: 0
+2026-05-30 15:15:10,223 - INFO - Time Elapsed: 82.77 seconds
+2026-05-30 15:32:44,478 - WARNING - No direct inference profile found for 'anthropic.claude-sonnet-4-5-20250929-v1:0'. Falling back to available profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0'.
+2026-05-30 15:32:44,481 - INFO - Using Bedrock inference profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0' for model 'anthropic.claude-sonnet-4-5-20250929-v1:0'.
+2026-05-30 15:32:44,484 - INFO - ✅ AWS Bedrock client initialized | Region: us-east-1
+2026-05-30 15:32:44,489 - INFO -    Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:32:44,495 - INFO - Cache loaded: 1010 entries
+2026-05-30 15:32:44,503 - INFO - ======================================================================
+2026-05-30 15:32:44,504 - INFO - GenAI JSC → Pluralsight Skills Mapping Pipeline
+2026-05-30 15:32:44,506 - INFO - Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:32:44,511 - INFO - ======================================================================
+2026-05-30 15:32:44,515 - WARNING - Configured source not found, using fallback: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:32:44,522 - INFO - Source: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:32:44,568 - WARNING - Requested sheet 'NewGenAI JSC' not found. Using matching sheet: 'NewGenAI JSC '
+2026-05-30 15:32:44,700 - INFO - Loaded 1010 records
+2026-05-30 15:32:44,703 - INFO - [1/62] Backend Engineer | Skill cluster 1
+2026-05-30 15:32:45,704 - INFO - [2/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AWS
+2026-05-30 15:32:46,706 - INFO - [3/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AZURE
+2026-05-30 15:32:47,712 - INFO - [4/62] Data engineer | GENAI-DATA-ENGG-SERVICES-GCP
+2026-05-30 15:32:48,715 - INFO - [5/62] DevOps Engineer | DEVOPS-AGENTIC-GENAI
+2026-05-30 15:32:49,723 - INFO - [6/62] DevOps Engineer | DEVOPS-AWS-GENAI
+2026-05-30 15:32:50,729 - INFO - [7/62] DevOps Engineer | DEVOPS-AZURE-GENAI
+2026-05-30 15:32:51,730 - INFO - [8/62] DevOps Engineer | DEVOPS-GCP-GENAI
+2026-05-30 15:32:52,732 - INFO - [9/62] DevOps Engineer | DEVOPS-GITHUB-GENAI
+2026-05-30 15:32:53,734 - INFO - [10/62] DevOps Engineer | DEVOPS-K8S-IAC-GENAI
+2026-05-30 15:32:54,737 - INFO - [11/62] Enterprise architect | AI-CHANGE-ARCHITECTECTURE
+2026-05-30 15:32:55,739 - INFO - [12/62] Enterprise architect | GENAI-Platform Architecture
+2026-05-30 15:32:56,742 - INFO - [13/62] Enterprise architect | GenAI-Enterprise-Architecture-Cloud Native
+2026-05-30 15:32:57,744 - INFO - [14/62] Gen AI Engineer | GENAI-BACKEND-DEV-AWS
+2026-05-30 15:33:00,747 - INFO - [15/62] Gen AI Engineer | GENAI-BACKEND-DEV-AZURE
+2026-05-30 15:33:02,750 - INFO - [16/62] Gen AI Engineer | GENAI-BACKEND-DEV-GCP
+2026-05-30 15:33:03,752 - INFO - [17/62] Gen AI Engineer | GENAI-ENGINEERING-CLOUD NATIVE
+2026-05-30 15:33:04,754 - INFO - [18/62] Gen AI Engineer | GENAI-FRONTEND-CLOUD NATIVE
+2026-05-30 15:33:05,763 - INFO - [19/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AWS
+2026-05-30 15:33:07,766 - INFO - [20/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AZURE
+2026-05-30 15:33:08,769 - INFO - [21/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AWS
+2026-05-30 15:33:11,774 - INFO - [22/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AZURE
+2026-05-30 15:33:13,778 - INFO - [23/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-GCP
+2026-05-30 15:33:14,779 - INFO - [24/62] Gen AI Engineer | GENAI-MODEL-ENGG-CLOUDNATIVE
+2026-05-30 15:33:15,781 - INFO - [25/62] Information / data architect | GENAI-DATA-ENGG-OLTP-TECH-ARCHITECTURE
+2026-05-30 15:33:16,782 - INFO - [26/62] Integration engineer | .NET-GenAI-Integration
+2026-05-30 15:33:18,785 - INFO - [27/62] Integration engineer | Java-GenAI-Integration
+2026-05-30 15:33:20,787 - INFO - [28/62] Integration engineer | Kafka-Developer-GenAI-Integration
+2026-05-30 15:33:22,791 - INFO - [29/62] Integration engineer | Kafka-Platform-GenAI-Integration
+2026-05-30 15:33:24,794 - INFO - [30/62] Integration engineer | Node JS-GenAI-Integration
+2026-05-30 15:33:26,797 - INFO - [31/62] Integration engineer | Python-GenAI-Integration
+2026-05-30 15:33:28,799 - INFO - [32/62] Job Name | Skill Cluster Name
+2026-05-30 15:33:29,801 - INFO - [33/62] Mainframe engineer | GENAI-MAINFRAME ENGINEER
+2026-05-30 15:33:30,803 - INFO - [34/62] Site reliability engineer (SRE) | DEVOPS-SRE-GENAI
+2026-05-30 15:33:31,805 - INFO - [35/62] Solution architect | DEVOPS-SOLN-ARCHITECTURE-GENAI
+2026-05-30 15:33:32,807 - INFO - [36/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AWS
+2026-05-30 15:33:34,810 - INFO - [37/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AZURE
+2026-05-30 15:33:36,813 - INFO - [38/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-GCP
+2026-05-30 15:33:37,815 - INFO - [39/62] Solution architect | GenAI-Integration-Solution-Architecture
+2026-05-30 15:33:39,817 - INFO - [40/62] Technical architect | .NET-GenAI-Integration-Architecture
+2026-05-30 15:33:41,821 - INFO - [41/62] Technical architect | DEVOPS-AGENTIC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:42,823 - INFO - [42/62] Technical architect | DEVOPS-AWS-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:43,825 - INFO - [43/62] Technical architect | DEVOPS-AZURE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:44,827 - INFO - [44/62] Technical architect | DEVOPS-GCP-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:45,829 - INFO - [45/62] Technical architect | DEVOPS-GITHUB-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:46,830 - INFO - [46/62] Technical architect | DEVOPS-K8S-IAC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:47,832 - INFO - [47/62] Technical architect | DEVOPS-SRE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:33:48,833 - INFO - [48/62] Technical architect | GENAI-MAINFRAME-TECH-ARCHITECTURE
+2026-05-30 15:33:49,834 - INFO - [49/62] Technical architect | Java-GenAI-Integration-Architecture
+2026-05-30 15:33:51,838 - INFO - [50/62] Technical architect | Node JS-GenAI-Integration-Architecture
+2026-05-30 15:33:53,840 - INFO - [51/62] Technical architect | Python-GenAI-Integration-Architecture
+2026-05-30 15:33:55,842 - INFO - [52/62] Test Architect | AI-AUTOMATION-TEST-ARCHITECTURE
+2026-05-30 15:33:56,844 - INFO - [53/62] Test Architect | AI-LED-PERFORMANCE-ARCHITECTURE
+2026-05-30 15:33:57,846 - INFO - [54/62] Test Architect | AI-Trust Assurance-Engineering
+2026-05-30 15:33:58,849 - INFO - [55/62] Test engineer | AI-LED-PERFORMANCE-ENGINEERING
+2026-05-30 15:33:59,852 - INFO - [56/62] Test specialist | AI-LED-PERFORMANCE-SPECIALIST
+2026-05-30 15:34:00,854 - INFO - [57/62] ​AI Assurance Engineer | LLM-APPLICATION-TRUST-ASSURANCE
+2026-05-30 15:34:01,857 - INFO - [58/62] ​AI Assurance Engineer | RAG- LLM Evaluation-Engineering
+2026-05-30 15:34:02,860 - INFO - [59/62] ​AI Legal and Compliance Specialist | AI-Trust Assurance-Governance
+2026-05-30 15:34:03,864 - INFO - [60/62] ​Automation Engineer | AGENTIC-AI-AUTOMATION-ENGINEERING
+2026-05-30 15:34:04,866 - INFO - [61/62] ​Automation Engineer | AI Automation Engineering
+2026-05-30 15:34:05,868 - INFO - [62/62] ​Automation Engineer | AI-AUTOMATION-QUALITY-ENGINEERING
+2026-05-30 15:34:07,376 - INFO - Excel file saved: ./output/20260530_153406_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:34:07,381 - INFO - Output File: ./output/20260530_153406_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:34:07,381 - INFO - Total Records: 1010
+2026-05-30 15:34:07,382 - INFO - API Calls: 0
+2026-05-30 15:34:07,383 - INFO - Total Tokens: 0
+2026-05-30 15:34:07,383 - INFO - Time Elapsed: 82.87 seconds
+2026-05-30 15:38:22,115 - WARNING - No direct inference profile found for 'anthropic.claude-sonnet-4-5-20250929-v1:0'. Falling back to available profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0'.
+2026-05-30 15:38:22,117 - INFO - Using Bedrock inference profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0' for model 'anthropic.claude-sonnet-4-5-20250929-v1:0'.
+2026-05-30 15:38:22,118 - INFO - ✅ AWS Bedrock client initialized | Region: us-east-1
+2026-05-30 15:38:22,118 - INFO -    Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:38:22,120 - INFO - ======================================================================
+2026-05-30 15:38:22,122 - INFO - GenAI JSC → Pluralsight Skills Mapping Pipeline
+2026-05-30 15:38:22,122 - INFO - Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-05-30 15:38:22,124 - INFO - ======================================================================
+2026-05-30 15:38:22,124 - WARNING - Configured source not found, using fallback: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:38:22,125 - INFO - Source: ./New AI JSCs- AI led Engg.xlsx
+2026-05-30 15:38:22,166 - WARNING - Requested sheet 'NewGenAI JSC' not found. Using matching sheet: 'NewGenAI JSC '
+2026-05-30 15:38:22,332 - INFO - Loaded 1010 records
+2026-05-30 15:38:22,335 - INFO - [1/62] Backend Engineer | Skill cluster 1
+2026-05-30 15:38:31,274 - ERROR - ❌ Failed to parse LLM response | Preview: I apologize, but I noticed that the input is incomplete. You've specified a Backend Engineer role and mentioned "Skill cluster 1", but the actual skill "Leaf skill 1" is not descriptive. Without knowing the specific technical skill or context, I cannot accurately map it to a Pluralsight-aligned skil
+2026-05-30 15:38:31,274 - WARNING - Attempting one-time JSON repair retry for unparsable LLM output
+2026-05-30 15:38:31,275 - ERROR - LLM call failed: KeyError: '\n    "mappings"'
+2026-05-30 15:38:32,275 - INFO - [2/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AWS
+2026-05-30 15:38:44,981 - INFO - [3/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AZURE
+2026-05-30 15:39:02,500 - ERROR - ❌ Failed to parse LLM response | Preview: {   ": "ings": [     {        """_name "DATA Factory",       ": "plurals_skill": "Data Engineering Pipelines with Azure Azure Data Factory",",Factory",             """_tool_": ": Azure Data Factory,, ETL, Data Pipetes"     },ource},     {": {       """_name":": "PowerBI",             ""als_skill":":
+2026-05-30 15:39:02,500 - WARNING - Attempting one-time JSON repair retry for unparsable LLM output
+2026-05-30 15:39:02,500 - ERROR - LLM call failed: KeyError: '\n    "mappings"'
+2026-05-30 15:39:03,502 - INFO - [4/62] Data engineer | GENAI-DATA-ENGG-SERVICES-GCP
+2026-05-30 15:39:12,512 - INFO - [5/62] DevOps Engineer | DEVOPS-AGENTIC-GENAI
+2026-05-30 15:39:25,561 - INFO - [6/62] DevOps Engineer | DEVOPS-AWS-GENAI
+2026-05-30 15:39:38,432 - INFO - [7/62] DevOps Engineer | DEVOPS-AZURE-GENAI
+2026-05-30 15:39:47,833 - INFO - [8/62] DevOps Engineer | DEVOPS-GCP-GENAI
+2026-05-30 15:39:58,701 - INFO - [9/62] DevOps Engineer | DEVOPS-GITHUB-GENAI
+2026-05-30 15:40:06,070 - INFO - [10/62] DevOps Engineer | DEVOPS-K8S-IAC-GENAI
+2026-05-30 15:40:19,187 - INFO - [11/62] Enterprise architect | AI-CHANGE-ARCHITECTECTURE
+2026-05-30 15:40:28,907 - INFO - [12/62] Enterprise architect | GENAI-Platform Architecture
+2026-05-30 15:40:37,776 - INFO - [13/62] Enterprise architect | GenAI-Enterprise-Architecture-Cloud Native
+2026-05-30 15:40:47,479 - INFO - [14/62] Gen AI Engineer | GENAI-BACKEND-DEV-AWS
+2026-05-30 15:41:28,098 - INFO - [15/62] Gen AI Engineer | GENAI-BACKEND-DEV-AZURE
+2026-05-30 15:41:52,467 - INFO - [16/62] Gen AI Engineer | GENAI-BACKEND-DEV-GCP
+2026-05-30 15:42:01,892 - INFO - [17/62] Gen AI Engineer | GENAI-ENGINEERING-CLOUD NATIVE
+2026-05-30 15:42:19,502 - INFO - [18/62] Gen AI Engineer | GENAI-FRONTEND-CLOUD NATIVE
+2026-05-30 15:42:35,251 - INFO - [19/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AWS
+2026-05-30 15:43:06,299 - INFO - [20/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AZURE
+2026-05-30 15:43:17,372 - INFO - [21/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AWS
+2026-05-30 15:43:54,078 - INFO - [22/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AZURE
+2026-05-30 15:44:22,389 - INFO - [23/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-GCP
+2026-05-30 15:44:33,549 - INFO - [24/62] Gen AI Engineer | GENAI-MODEL-ENGG-CLOUDNATIVE
+2026-05-30 15:44:43,873 - INFO - [25/62] Information / data architect | GENAI-DATA-ENGG-OLTP-TECH-ARCHITECTURE
+2026-05-30 15:44:54,031 - INFO - [26/62] Integration engineer | .NET-GenAI-Integration
+2026-05-30 15:45:16,453 - INFO - [27/62] Integration engineer | Java-GenAI-Integration
+2026-05-30 15:45:39,946 - INFO - [28/62] Integration engineer | Kafka-Developer-GenAI-Integration
+2026-05-30 15:46:05,812 - INFO - [29/62] Integration engineer | Kafka-Platform-GenAI-Integration
+2026-05-30 15:46:30,083 - INFO - [30/62] Integration engineer | Node JS-GenAI-Integration
+2026-05-30 15:46:52,099 - INFO - [31/62] Integration engineer | Python-GenAI-Integration
+2026-05-30 15:47:10,793 - INFO - [32/62] Job Name | Skill Cluster Name
+2026-05-30 15:47:14,962 - ERROR - ❌ Failed to parse LLM response | Preview: I apologize, but the input seems incomplete. Could you provide:  1. The specific Job Role (e.g., Solution Architect, DevOps Engineer) 2. The Skill Cluster Name (e.g., Cloud Infrastructure, AI/ML, Data Engineering) 3. The specific Skills to be mapped  Without those details, I cannot generate an accur
+2026-05-30 15:47:14,962 - WARNING - Attempting one-time JSON repair retry for unparsable LLM output
+2026-05-30 15:47:14,963 - ERROR - LLM call failed: KeyError: '\n    "mappings"'
+2026-05-30 15:47:15,965 - INFO - [33/62] Mainframe engineer | GENAI-MAINFRAME ENGINEER
+2026-05-30 15:47:28,658 - INFO - [34/62] Site reliability engineer (SRE) | DEVOPS-SRE-GENAI
+2026-05-30 15:47:41,568 - INFO - [35/62] Solution architect | DEVOPS-SOLN-ARCHITECTURE-GENAI
+2026-05-30 15:47:52,180 - INFO - [36/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AWS
+2026-05-30 15:48:23,139 - INFO - [37/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AZURE
+2026-05-30 15:48:44,706 - INFO - [38/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-GCP
+2026-05-30 15:48:53,139 - INFO - [39/62] Solution architect | GenAI-Integration-Solution-Architecture
+2026-05-30 15:49:25,404 - INFO - [40/62] Technical architect | .NET-GenAI-Integration-Architecture
+2026-05-30 15:49:54,684 - INFO - [41/62] Technical architect | DEVOPS-AGENTIC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:50:07,699 - INFO - [42/62] Technical architect | DEVOPS-AWS-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:50:21,948 - INFO - [43/62] Technical architect | DEVOPS-AZURE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:50:31,409 - INFO - [44/62] Technical architect | DEVOPS-GCP-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:50:45,052 - INFO - [45/62] Technical architect | DEVOPS-GITHUB-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:50:53,806 - INFO - [46/62] Technical architect | DEVOPS-K8S-IAC-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:51:06,481 - INFO - [47/62] Technical architect | DEVOPS-SRE-TECH-ARCHITECTURE-GENAI
+2026-05-30 15:51:21,265 - INFO - [48/62] Technical architect | GENAI-MAINFRAME-TECH-ARCHITECTURE
+2026-05-30 15:51:36,377 - INFO - [49/62] Technical architect | Java-GenAI-Integration-Architecture
+2026-05-30 15:52:05,661 - INFO - [50/62] Technical architect | Node JS-GenAI-Integration-Architecture
+2026-05-30 15:52:35,150 - INFO - [51/62] Technical architect | Python-GenAI-Integration-Architecture
+2026-05-30 15:53:04,311 - INFO - [52/62] Test Architect | AI-AUTOMATION-TEST-ARCHITECTURE
+2026-05-30 15:53:17,338 - INFO - [53/62] Test Architect | AI-LED-PERFORMANCE-ARCHITECTURE
+2026-05-30 15:53:28,749 - INFO - [54/62] Test Architect | AI-Trust Assurance-Engineering
+2026-05-30 15:53:36,404 - INFO - [55/62] Test engineer | AI-LED-PERFORMANCE-ENGINEERING
+2026-05-30 15:53:46,789 - INFO - [56/62] Test specialist | AI-LED-PERFORMANCE-SPECIALIST
+2026-05-30 15:53:57,172 - INFO - [57/62] ​AI Assurance Engineer | LLM-APPLICATION-TRUST-ASSURANCE
+2026-05-30 15:54:05,359 - INFO - [58/62] ​AI Assurance Engineer | RAG- LLM Evaluation-Engineering
+2026-05-30 15:54:13,664 - INFO - [59/62] ​AI Legal and Compliance Specialist | AI-Trust Assurance-Governance
+2026-05-30 15:54:21,781 - INFO - [60/62] ​Automation Engineer | AGENTIC-AI-AUTOMATION-ENGINEERING
+2026-05-30 15:54:26,974 - INFO - [61/62] ​Automation Engineer | AI Automation Engineering
+2026-05-30 15:54:37,333 - INFO - [62/62] ​Automation Engineer | AI-AUTOMATION-QUALITY-ENGINEERING
+2026-05-30 15:54:50,225 - INFO - Excel file saved: ./output/20260530_155449_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:54:50,237 - INFO - Output File: ./output/20260530_155449_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-05-30 15:54:50,238 - INFO - Total Records: 1010
+2026-05-30 15:54:50,239 - INFO - API Calls: 82
+2026-05-30 15:54:50,240 - INFO - Total Tokens: 146445
+2026-05-30 15:54:50,241 - INFO - Time Elapsed: 988.11 seconds
+2026-06-02 11:03:44,954 - WARNING - No direct inference profile found for 'anthropic.claude-sonnet-4-5-20250929-v1:0'. Falling back to available profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0'.
+2026-06-02 11:03:44,955 - INFO - Using Bedrock inference profile 'us.anthropic.claude-3-5-haiku-20241022-v1:0' for model 'anthropic.claude-sonnet-4-5-20250929-v1:0'.
+2026-06-02 11:03:44,955 - INFO - ✅ AWS Bedrock client initialized | Region: us-east-1
+2026-06-02 11:03:44,956 - INFO -    Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-06-02 11:03:44,960 - INFO - Cache loaded: 998 entries
+2026-06-02 11:03:44,960 - INFO - ======================================================================
+2026-06-02 11:03:44,961 - INFO - GenAI JSC → Pluralsight Skills Mapping Pipeline
+2026-06-02 11:03:44,961 - INFO - Model: us.anthropic.claude-3-5-haiku-20241022-v1:0
+2026-06-02 11:03:44,962 - INFO - ======================================================================
+2026-06-02 11:03:44,962 - WARNING - Configured source not found, using fallback: ./New AI JSCs- AI led Engg.xlsx
+2026-06-02 11:03:44,963 - INFO - Source: ./New AI JSCs- AI led Engg.xlsx
+2026-06-02 11:03:44,983 - WARNING - Requested sheet 'NewGenAI JSC' not found. Using matching sheet: 'NewGenAI JSC '
+2026-06-02 11:03:45,071 - INFO - Loaded 1010 records
+2026-06-02 11:03:45,079 - INFO - [1/62] Backend Engineer | Skill cluster 1
+2026-06-02 11:03:52,201 - INFO - [2/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AWS
+2026-06-02 11:03:53,203 - INFO - [3/62] Data engineer | GENAI-DATA-ENGG-SERVICES-AZURE
+2026-06-02 11:04:04,700 - INFO - [4/62] Data engineer | GENAI-DATA-ENGG-SERVICES-GCP
+2026-06-02 11:04:05,702 - INFO - [5/62] DevOps Engineer | DEVOPS-AGENTIC-GENAI
+2026-06-02 11:04:06,703 - INFO - [6/62] DevOps Engineer | DEVOPS-AWS-GENAI
+2026-06-02 11:04:07,705 - INFO - [7/62] DevOps Engineer | DEVOPS-AZURE-GENAI
+2026-06-02 11:04:08,706 - INFO - [8/62] DevOps Engineer | DEVOPS-GCP-GENAI
+2026-06-02 11:04:09,709 - INFO - [9/62] DevOps Engineer | DEVOPS-GITHUB-GENAI
+2026-06-02 11:04:10,711 - INFO - [10/62] DevOps Engineer | DEVOPS-K8S-IAC-GENAI
+2026-06-02 11:04:11,712 - INFO - [11/62] Enterprise architect | AI-CHANGE-ARCHITECTECTURE
+2026-06-02 11:04:12,713 - INFO - [12/62] Enterprise architect | GENAI-Platform Architecture
+2026-06-02 11:04:13,716 - INFO - [13/62] Enterprise architect | GenAI-Enterprise-Architecture-Cloud Native
+2026-06-02 11:04:14,719 - INFO - [14/62] Gen AI Engineer | GENAI-BACKEND-DEV-AWS
+2026-06-02 11:04:17,723 - INFO - [15/62] Gen AI Engineer | GENAI-BACKEND-DEV-AZURE
+2026-06-02 11:04:19,726 - INFO - [16/62] Gen AI Engineer | GENAI-BACKEND-DEV-GCP
+2026-06-02 11:04:20,728 - INFO - [17/62] Gen AI Engineer | GENAI-ENGINEERING-CLOUD NATIVE
+2026-06-02 11:04:21,730 - INFO - [18/62] Gen AI Engineer | GENAI-FRONTEND-CLOUD NATIVE
+2026-06-02 11:04:22,731 - INFO - [19/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AWS
+2026-06-02 11:04:24,733 - INFO - [20/62] Gen AI Engineer | GENAI-FRONTEND-DEV-AZURE
+2026-06-02 11:04:25,739 - INFO - [21/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AWS
+2026-06-02 11:04:28,743 - INFO - [22/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-AZURE
+2026-06-02 11:04:30,751 - INFO - [23/62] Gen AI Engineer | GENAI-FULLSTACK-DEV-GCP
+2026-06-02 11:04:31,777 - INFO - [24/62] Gen AI Engineer | GENAI-MODEL-ENGG-CLOUDNATIVE
+2026-06-02 11:04:32,779 - INFO - [25/62] Information / data architect | GENAI-DATA-ENGG-OLTP-TECH-ARCHITECTURE
+2026-06-02 11:04:33,780 - INFO - [26/62] Integration engineer | .NET-GenAI-Integration
+2026-06-02 11:04:35,785 - INFO - [27/62] Integration engineer | Java-GenAI-Integration
+2026-06-02 11:04:37,790 - INFO - [28/62] Integration engineer | Kafka-Developer-GenAI-Integration
+2026-06-02 11:04:39,795 - INFO - [29/62] Integration engineer | Kafka-Platform-GenAI-Integration
+2026-06-02 11:04:41,801 - INFO - [30/62] Integration engineer | Node JS-GenAI-Integration
+2026-06-02 11:04:43,816 - INFO - [31/62] Integration engineer | Python-GenAI-Integration
+2026-06-02 11:04:45,823 - INFO - [32/62] Job Name | Skill Cluster Name
+2026-06-02 11:04:50,533 - ERROR - ❌ Failed to parse LLM response | Preview: I apologize, but the input seems incomplete. Could you provide:  1. The specific Job Role (e.g., Solution Architect, DevOps Engineer) 2. The Skill Cluster name (e.g., Cloud Infrastructure, AI/ML, Data Engineering) 3. The specific skills to be mapped  For example, a complete input might look like:  J
+2026-06-02 11:04:50,534 - WARNING - Attempting one-time JSON repair retry for unparsable LLM output
+2026-06-02 11:04:50,534 - ERROR - LLM call failed: KeyError: '\n    "mappings"'
+2026-06-02 11:04:51,535 - INFO - [33/62] Mainframe engineer | GENAI-MAINFRAME ENGINEER
+2026-06-02 11:04:52,538 - INFO - [34/62] Site reliability engineer (SRE) | DEVOPS-SRE-GENAI
+2026-06-02 11:04:53,539 - INFO - [35/62] Solution architect | DEVOPS-SOLN-ARCHITECTURE-GENAI
+2026-06-02 11:04:54,541 - INFO - [36/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AWS
+2026-06-02 11:04:56,544 - INFO - [37/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-AZURE
+2026-06-02 11:04:58,547 - INFO - [38/62] Solution architect | GENAI-SOLUTION-ARCHITECTURE-GCP
+2026-06-02 11:04:59,549 - INFO - [39/62] Solution architect | GenAI-Integration-Solution-Architecture
+2026-06-02 11:05:01,552 - INFO - [40/62] Technical architect | .NET-GenAI-Integration-Architecture
+2026-06-02 11:05:03,556 - INFO - [41/62] Technical architect | DEVOPS-AGENTIC-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:04,558 - INFO - [42/62] Technical architect | DEVOPS-AWS-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:05,560 - INFO - [43/62] Technical architect | DEVOPS-AZURE-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:06,562 - INFO - [44/62] Technical architect | DEVOPS-GCP-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:07,565 - INFO - [45/62] Technical architect | DEVOPS-GITHUB-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:08,566 - INFO - [46/62] Technical architect | DEVOPS-K8S-IAC-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:09,570 - INFO - [47/62] Technical architect | DEVOPS-SRE-TECH-ARCHITECTURE-GENAI
+2026-06-02 11:05:10,578 - INFO - [48/62] Technical architect | GENAI-MAINFRAME-TECH-ARCHITECTURE
+2026-06-02 11:05:11,588 - INFO - [49/62] Technical architect | Java-GenAI-Integration-Architecture
+2026-06-02 11:05:13,591 - INFO - [50/62] Technical architect | Node JS-GenAI-Integration-Architecture
+2026-06-02 11:05:15,592 - INFO - [51/62] Technical architect | Python-GenAI-Integration-Architecture
+2026-06-02 11:05:17,595 - INFO - [52/62] Test Architect | AI-AUTOMATION-TEST-ARCHITECTURE
+2026-06-02 11:05:18,596 - INFO - [53/62] Test Architect | AI-LED-PERFORMANCE-ARCHITECTURE
+2026-06-02 11:05:19,597 - INFO - [54/62] Test Architect | AI-Trust Assurance-Engineering
+2026-06-02 11:05:20,598 - INFO - [55/62] Test engineer | AI-LED-PERFORMANCE-ENGINEERING
+2026-06-02 11:05:21,599 - INFO - [56/62] Test specialist | AI-LED-PERFORMANCE-SPECIALIST
+2026-06-02 11:05:22,601 - INFO - [57/62] ​AI Assurance Engineer | LLM-APPLICATION-TRUST-ASSURANCE
+2026-06-02 11:05:23,602 - INFO - [58/62] ​AI Assurance Engineer | RAG- LLM Evaluation-Engineering
+2026-06-02 11:05:24,604 - INFO - [59/62] ​AI Legal and Compliance Specialist | AI-Trust Assurance-Governance
+2026-06-02 11:05:25,610 - INFO - [60/62] ​Automation Engineer | AGENTIC-AI-AUTOMATION-ENGINEERING
+2026-06-02 11:05:26,611 - INFO - [61/62] ​Automation Engineer | AI Automation Engineering
+2026-06-02 11:05:27,612 - INFO - [62/62] ​Automation Engineer | AI-AUTOMATION-QUALITY-ENGINEERING
+2026-06-02 11:05:28,859 - INFO - Excel file saved: ./output/20260602_110528_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-06-02 11:05:28,864 - INFO - Output File: ./output/20260602_110528_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+2026-06-02 11:05:28,865 - INFO - Total Records: 1010
+2026-06-02 11:05:28,867 - INFO - API Calls: 3
+2026-06-02 11:05:28,867 - INFO - Total Tokens: 3736
+2026-06-02 11:05:28,868 - INFO - Time Elapsed: 103.90 seconds

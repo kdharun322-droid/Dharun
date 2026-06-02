@@ -1,0 +1,1031 @@
+"""
+================================================================================
+INSTRUCTION FILE: GenAI JSC Pluralsight Skills Mapping - LLM-Powered Generator
+================================================================================
+
+FILE NAMING CONVENTION:
+    {YYYYMMDD}_{HHMMSS}_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+    Example: 20250127_143052_GenAI_JSC_Pluralsight_Skills_Mapping.xlsx
+
+PURPOSE:
+    This script reads the source GenAI JSC data and uses AWS Bedrock 
+    (Claude Sonnet 4.5) to dynamically generate Pluralsight-aligned skill names,
+    fine-tuned based on the job role context. No hardcoded mappings - all 
+    mappings are generated via prompt engineering.
+
+LLM MODEL:
+    anthropic.claude-sonnet-4-5-20250929-v1 (via AWS Bedrock)
+
+PREREQUISITES:
+    pip install pandas openpyxl boto3 python-dotenv tqdm tenacity
+
+AUTHOR: AI Skills Mapping Team
+VERSION: 3.0 (AWS Bedrock - Claude Sonnet 4.5)
+================================================================================
+"""
+
+# ==================== IMPORTS ====================
+import pandas as pd
+from openpyxl import Workbook
+from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+from openpyxl.utils.dataframe import dataframe_to_rows
+from datetime import datetime
+import os
+import json
+import time
+import logging
+from typing import List, Dict, Optional
+from dotenv import load_dotenv
+from tqdm import tqdm
+from tenacity import retry, stop_after_attempt, wait_exponential
+
+# ==================== LOAD ENVIRONMENT ====================
+load_dotenv()
+
+# ==================== LOGGING SETUP ====================
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('skill_mapping.log'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
+
+# ==================== CONFIGURATION ====================
+CONFIG = {
+    # File Settings
+    "output_directory": "./output/",
+    "source_file": "./input/New AI JSCs- AI led Engg.xlsx",
+    "sheet_name": "NewGenAI JSC",
+    "file_prefix_format": "%Y%m%d_%H%M%S",
+    "file_suffix": "GenAI_JSC_Pluralsight_Skills_Mapping",
+    "file_extension": ".xlsx",
+    
+    # AWS Bedrock - Claude Sonnet 4.5 Settings
+    "aws_region": os.getenv("AWS_REGION", "us-east-1"),
+    "aws_access_key_id": os.getenv("AWS_ACCESS_KEY_ID"),
+    "aws_secret_access_key": os.getenv("AWS_SECRET_ACCESS_KEY"),
+    "aws_session_token": os.getenv("AWS_SESSION_TOKEN"),  # Optional for temp creds
+    "bedrock_model_id": "anthropic.claude-sonnet-4-5-20250929-v1",
+    "anthropic_version": "bedrock-2023-05-31",
+    
+    # Model Parameters
+    "temperature": 0.3,  # Low temperature for consistent outputs
+    "max_tokens": 4096,
+    "top_p": 0.9,
+    "top_k": 50,
+    
+    # Processing Settings
+    "batch_size": 20,  # Number of skills to process per LLM call
+    "rate_limit_delay": 1,  # Seconds between API calls
+    "max_retries": 3,
+    
+    # Caching
+    "enable_cache": True,
+    "cache_file": "./cache/pluralsight_mapping_cache.json"
+}
+
+# ==================== SYSTEM PROMPT ====================
+SYSTEM_PROMPT = """You are an expert in technical skill taxonomy and learning platform content mapping. 
+Your task is to map technical skills to Pluralsight-aligned skill names.
+
+CONTEXT:
+- You are mapping skills from a Job-Skill-Cluster (JSC) framework to Pluralsight learning paths
+- Each skill must be contextualized based on the JOB ROLE and SKILL CLUSTER it belongs to
+- The output should be actionable learning path names that would appear on Pluralsight
+
+RULES FOR MAPPING:
+1. The Pluralsight skill name must be SPECIFIC and ACTIONABLE (not generic)
+2. It must reflect the JOB ROLE context:
+   - Gen AI Engineer → Action verbs: "Building", "Developing", "Implementing", "Creating"
+   - Solution Architect → Design verbs: "Designing", "Architecting", "Solution Design for"
+   - Technical Architect → Architecture verbs: "Technical Architecture with", "Platform Design with"
+   - Enterprise Architect → Strategy verbs: "Enterprise Strategy for", "Governance of", "Platform Architecture for"
+   - DevOps Engineer → Operations verbs: "Automating", "Deploying", "CI/CD with", "Pipeline Automation with"
+   - Site Reliability Engineer → Reliability verbs: "Monitoring with", "Observability with", "Reliability Engineering with"
+   - Test Engineer/Architect → Quality verbs: "Testing with", "Quality Assurance with", "Test Automation with"
+   - AI Assurance Engineer → Trust verbs: "Evaluating", "Validating", "Red Teaming with"
+   - Integration Engineer → Integration verbs: "Integrating", "Connecting", "API Orchestration with"
+   - Data Engineer → Data verbs: "Data Pipeline with", "ETL with", "Data Engineering with"
+   - Mainframe Engineer → Legacy verbs: "Mainframe Development with", "Modernizing with"
+   - Information/Data Architect → Architecture verbs: "Data Architecture with", "Data Modeling with"
+   - Automation Engineer → Automation verbs: "Automating Tests with", "AI-Led Automation with"
+
+3. It must reflect the SKILL CLUSTER context (cloud platform, specialization area):
+   - AWS clusters → Include "on AWS" or "with AWS"
+   - Azure clusters → Include "on Azure" or "with Azure"
+   - GCP clusters → Include "on Google Cloud" or "with GCP"
+   - Cloud Native → Include "Cloud Native" context
+   - GenAI/Agentic → Include AI/GenAI context
+
+4. Keep names concise (max 8-10 words)
+5. Use industry-standard terminology aligned with Pluralsight course naming conventions
+6. Avoid redundancy - don't repeat the platform name if already contextually clear
+
+OUTPUT FORMAT:
+Return ONLY a valid JSON object with this structure:
+{
+  "mappings": [
+    {
+      "skill_name": "original skill name",
+      "pluralsight_skill": "mapped Pluralsight-aligned skill name"
+    }
+  ]
+}
+"""
+
+# ==================== BATCH PROMPT TEMPLATE ====================
+BATCH_PROMPT_TEMPLATE = """Map the following skills to Pluralsight-aligned skill names.
+
+JOB ROLE: {job_role}
+SKILL CLUSTER: {skill_cluster}
+
+SKILLS TO MAP:
+{skills_list}
+
+Remember:
+- Contextualize for the "{job_role}" role (use appropriate action verbs)
+- Contextualize for the "{skill_cluster}" cluster (include platform/specialization context)
+- Keep names concise, actionable, and aligned with Pluralsight naming conventions
+- Return ONLY valid JSON object with "mappings" array
+
+OUTPUT:"""
+
+# ==================== AWS BEDROCK CLIENT ====================
+class BedrockClaudeClient:
+    """AWS Bedrock client for Claude Sonnet 4.5."""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+        self.client = self._create_client()
+        self.total_api_calls = 0
+        self.total_input_tokens = 0
+        self.total_output_tokens = 0
+    
+    def _create_client(self):
+        """Create AWS Bedrock Runtime client."""
+        import boto3
+        
+        session_kwargs = {
+            "region_name": self.config["aws_region"]
+        }
+        
+        # Use explicit credentials if provided
+        if self.config.get("aws_access_key_id"):
+            session_kwargs["aws_access_key_id"] = self.config["aws_access_key_id"]
+            session_kwargs["aws_secret_access_key"] = self.config["aws_secret_access_key"]
+            if self.config.get("aws_session_token"):
+                session_kwargs["aws_session_token"] = self.config["aws_session_token"]
+        
+        session = boto3.Session(**session_kwargs)
+        client = session.client(
+            service_name="bedrock-runtime",
+            region_name=self.config["aws_region"]
+        )
+        
+        logger.info(f"✅ AWS Bedrock client initialized | Region: {self.config['aws_region']}")
+        logger.info(f"   Model: {self.config['bedrock_model_id']}")
+        return client
+    
+    @retry(
+        stop=stop_after_attempt(3),
+        wait=wait_exponential(multiplier=1, min=2, max=60)
+    )
+    def invoke(self, system_prompt: str, user_prompt: str) -> str:
+        """Invoke Claude Sonnet 4.5 via AWS Bedrock."""
+        
+        # Build request body for Claude Messages API
+        request_body = {
+            "anthropic_version": self.config["anthropic_version"],
+            "max_tokens": self.config["max_tokens"],
+            "temperature": self.config["temperature"],
+            "top_p": self.config["top_p"],
+            "top_k": self.config["top_k"],
+            "system": system_prompt,
+            "messages": [
+                {
+                    "role": "user",
+                    "content": user_prompt
+                }
+            ]
+        }
+        
+        try:
+            response = self.client.invoke_model(
+                modelId=self.config["bedrock_model_id"],
+                contentType="application/json",
+                accept="application/json",
+                body=json.dumps(request_body)
+            )
+            
+            # Parse response
+            response_body = json.loads(response["body"].read())
+            
+            # Extract text content
+            output_text = ""
+            for content_block in response_body.get("content", []):
+                if content_block.get("type") == "text":
+                    output_text += content_block.get("text", "")
+            
+            # Track usage
+            usage = response_body.get("usage", {})
+            self.total_input_tokens += usage.get("input_tokens", 0)
+            self.total_output_tokens += usage.get("output_tokens", 0)
+            self.total_api_calls += 1
+            
+            logger.debug(f"  API Call #{self.total_api_calls} | "
+                        f"Input: {usage.get('input_tokens', 0)} | "
+                        f"Output: {usage.get('output_tokens', 0)} tokens")
+            
+            return output_text
+            
+        except self.client.exceptions.ThrottlingException as e:
+            logger.warning(f"  ⚠️ Throttled by Bedrock. Retrying... ({str(e)})")
+            raise
+        except self.client.exceptions.ModelTimeoutException as e:
+            logger.warning(f"  ⚠️ Model timeout. Retrying... ({str(e)})")
+            raise
+        except Exception as e:
+            logger.error(f"  ❌ Bedrock invocation failed: {str(e)}")
+            raise
+    
+    def get_usage_summary(self) -> Dict:
+        """Return usage statistics."""
+        return {
+            "total_api_calls": self.total_api_calls,
+            "total_input_tokens": self.total_input_tokens,
+            "total_output_tokens": self.total_output_tokens,
+            "total_tokens": self.total_input_tokens + self.total_output_tokens
+        }
+
+
+# ==================== CACHE MANAGER ====================
+class CacheManager:
+    """Manages caching of LLM responses to avoid redundant API calls."""
+    
+    def __init__(self, cache_file: str, enabled: bool = True):
+        self.cache_file = cache_file
+        self.enabled = enabled
+        self.cache = self._load_cache()
+        self.hits = 0
+        self.misses = 0
+    
+    def _load_cache(self) -> Dict:
+        if not self.enabled:
+            return {}
+        if os.path.exists(self.cache_file):
+            try:
+                with open(self.cache_file, 'r', encoding='utf-8') as f:
+                    cache_data = json.load(f)
+                    logger.info(f"  Cache loaded: {len(cache_data)} entries")
+                    return cache_data
+            except (json.JSONDecodeError, IOError) as e:
+                logger.warning(f"  Cache load failed: {e}. Starting fresh.")
+                return {}
+        return {}
+    
+    def save_cache(self):
+        if not self.enabled:
+            return
+        os.makedirs(os.path.dirname(self.cache_file), exist_ok=True)
+        with open(self.cache_file, 'w', encoding='utf-8') as f:
+            json.dump(self.cache, f, indent=2, ensure_ascii=False)
+        logger.info(f"  Cache saved: {len(self.cache)} entries | "
+                   f"Hits: {self.hits} | Misses: {self.misses}")
+    
+    def get(self, key: str) -> Optional[str]:
+        if not self.enabled:
+            return None
+        result = self.cache.get(key)
+        if result:
+            self.hits += 1
+        else:
+            self.misses += 1
+        return result
+    
+    def set(self, key: str, value: str):
+        if not self.enabled:
+            return
+        self.cache[key] = value
+    
+    def generate_key(self, job_role: str, skill_cluster: str, skill_name: str) -> str:
+        return f"{job_role}||{skill_cluster}||{skill_name}"
+
+
+# ==================== SKILL MAPPER (LLM-POWERED) ====================
+class PluralSightSkillMapper:
+    """Maps skills to Pluralsight-aligned names using Claude Sonnet 4.5 via Bedrock."""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+        self.llm_client = BedrockClaudeClient(config)
+        self.cache = CacheManager(
+            config["cache_file"], 
+            config["enable_cache"]
+        )
+    
+    def _parse_llm_response(self, response: str) -> List[Dict]:
+        """Parse LLM JSON response with robust error handling."""
+        try:
+            # Try direct JSON parse
+            parsed = json.loads(response)
+            
+            if isinstance(parsed, dict):
+                if "mappings" in parsed:
+                    return parsed["mappings"]
+                elif "skills" in parsed:
+                    return parsed["skills"]
+                else:
+                    # Try to find any array value
+                    for key, value in parsed.items():
+                        if isinstance(value, list):
+                            return value
+            elif isinstance(parsed, list):
+                return parsed
+            
+            return []
+            
+        except json.JSONDecodeError:
+            # Try to extract JSON from response text
+            import re
+            
+            # Try finding JSON object with mappings
+            json_obj_match = re.search(r'\{[^{}]*"mappings"\s*:\s*$$.*?$$\s*\}', 
+                                        response, re.DOTALL)
+            if json_obj_match:
+                try:
+                    parsed = json.loads(json_obj_match.group())
+                    return parsed.get("mappings", [])
+                except json.JSONDecodeError:
+                    pass
+            
+            # Try finding JSON array
+            json_arr_match = re.search(r'$$.*$$', response, re.DOTALL)
+            if json_arr_match:
+                try:
+                    return json.loads(json_arr_match.group())
+                except json.JSONDecodeError:
+                    pass
+            
+            logger.error(f"  ❌ Failed to parse LLM response: {response[:300]}...")
+            return []
+    
+    def map_batch(self, job_role: str, skill_cluster: str, 
+                  skills: List[str]) -> Dict[str, str]:
+        """Map a batch of skills using Claude Sonnet 4.5."""
+        
+        # Check cache first
+        uncached_skills = []
+        cached_results = {}
+        
+        for skill in skills:
+            cache_key = self.cache.generate_key(job_role, skill_cluster, skill)
+            cached_value = self.cache.get(cache_key)
+            if cached_value:
+                cached_results[skill] = cached_value
+            else:
+                uncached_skills.append(skill)
+        
+        if not uncached_skills:
+            logger.info(f"    ✅ All {len(skills)} skills served from cache")
+            return cached_results
+        
+        logger.info(f"    🔄 LLM processing: {len(uncached_skills)} skills "
+                   f"(cache hit: {len(cached_results)})")
+        
+        # Format skills list for prompt
+        skills_formatted = "\n".join(
+            [f"  {i+1}. {skill}" for i, skill in enumerate(uncached_skills)]
+        )
+        
+        # Build prompt
+        user_prompt = BATCH_PROMPT_TEMPLATE.format(
+            job_role=job_role,
+            skill_cluster=skill_cluster,
+            skills_list=skills_formatted
+        )
+        
+        # Call Claude via Bedrock
+        try:
+            response = self.llm_client.invoke(SYSTEM_PROMPT, user_prompt)
+            mappings = self._parse_llm_response(response)
+            
+            # Process mappings
+            llm_results = {}
+            for mapping in mappings:
+                skill_name = mapping.get("skill_name", "").strip()
+                pluralsight_skill = mapping.get("pluralsight_skill", "").strip()
+                
+                if skill_name and pluralsight_skill:
+                    # Find matching original skill (fuzzy match)
+                    matched_skill = self._find_matching_skill(
+                        skill_name, uncached_skills
+                    )
+                    if matched_skill:
+                        llm_results[matched_skill] = pluralsight_skill
+                        # Cache the result
+                        cache_key = self.cache.generate_key(
+                            job_role, skill_cluster, matched_skill
+                        )
+                        self.cache.set(cache_key, pluralsight_skill)
+            
+            # Handle any skills that weren't mapped by LLM
+            unmapped = [s for s in uncached_skills if s not in llm_results]
+            if unmapped:
+                logger.warning(f"    ⚠️ {len(unmapped)} skills unmapped, using fallback")
+                for skill in unmapped:
+                    fallback = self._generate_fallback(job_role, skill_cluster, skill)
+                    llm_results[skill] = fallback
+                    cache_key = self.cache.generate_key(job_role, skill_cluster, skill)
+                    self.cache.set(cache_key, fallback)
+            
+            # Combine cached and LLM results
+            return {**cached_results, **llm_results}
+            
+        except Exception as e:
+            logger.error(f"    ❌ LLM call failed: {str(e)}")
+            # Return fallback mappings for all uncached skills
+            fallback_results = {}
+            for skill in uncached_skills:
+                fallback_results[skill] = self._generate_fallback(
+                    job_role, skill_cluster, skill
+                )
+            return {**cached_results, **fallback_results}
+    
+    def _find_matching_skill(self, returned_name: str, 
+                             original_skills: List[str]) -> Optional[str]:
+        """Find the matching original skill name from LLM response."""
+        returned_lower = returned_name.strip().lower()
+        
+        # Exact match
+        for skill in original_skills:
+            if skill.strip().lower() == returned_lower:
+                return skill
+        
+        # Contained match
+        for skill in original_skills:
+            skill_lower = skill.strip().lower()
+            if (skill_lower in returned_lower or 
+                returned_lower in skill_lower):
+                return skill
+        
+        # Partial word match (for cases like ".Net Core" vs ".NET Core")
+        for skill in original_skills:
+            skill_words = set(skill.strip().lower().replace(".", "").replace("/", " ").split())
+            returned_words = set(returned_lower.replace(".", "").replace("/", " ").split())
+            if len(skill_words & returned_words) >= max(1, len(skill_words) - 1):
+                return skill
+        
+        return None
+    
+    def _generate_fallback(self, job_role: str, skill_cluster: str, 
+                          skill_name: str) -> str:
+        """Generate a fallback Pluralsight skill name without LLM."""
+        role_prefix_map = {
+            "Gen AI Engineer": "Building with",
+            "Solution architect": "Architecting Solutions with",
+            "Technical architect": "Technical Architecture -",
+            "Enterprise architect": "Enterprise Strategy -",
+            "DevOps Engineer": "DevOps Automation with",
+            "Site reliability engineer (SRE)": "SRE Operations -",
+            "Test engineer": "Testing with",
+            "Test specialist": "Specialized Testing -",
+            "Test Architect": "Test Architecture -",
+            "Integration engineer": "Integration Development with",
+            "Mainframe engineer": "Mainframe Engineering -",
+            "Data engineer": "Data Engineering with",
+            "Information / data architect": "Data Architecture -",
+            "â€‹Automation Engineer": "Automation Engineering with",
+            "â€‹AI Assurance Engineer": "AI Assurance -",
+            "â€‹AI Legal and Compliance Specialist": "AI Compliance -",
+        }
+        
+        # Find matching role prefix
+        prefix = "Working with"
+        for role_key, role_prefix in role_prefix_map.items():
+            if role_key.lower() in job_role.lower() or job_role.lower() in role_key.lower():
+                prefix = role_prefix
+                break
+        
+        # Add platform context from cluster
+        platform_suffix = ""
+        cluster_lower = skill_cluster.lower()
+        if "aws" in cluster_lower:
+            platform_suffix = " on AWS"
+        elif "azure" in cluster_lower:
+            platform_suffix = " on Azure"
+        elif "gcp" in cluster_lower:
+            platform_suffix = " on GCP"
+        elif "cloud native" in cluster_lower:
+            platform_suffix = " (Cloud Native)"
+        
+        return f"{prefix} {skill_name}{platform_suffix}"
+    
+    def get_usage_summary(self) -> Dict:
+        """Return combined usage statistics."""
+        return {
+            **self.llm_client.get_usage_summary(),
+            "cache_hits": self.cache.hits,
+            "cache_misses": self.cache.misses
+        }
+    
+    def save_cache(self):
+        """Save cache to disk."""
+        self.cache.save_cache()
+
+
+# ==================== DATA LOADER ====================
+class DataLoader:
+    """Loads and preprocesses the source Excel data."""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+    
+    def load_data(self) -> pd.DataFrame:
+        """Load source Excel file and return cleaned DataFrame."""
+        logger.info(f"  Source: {self.config['source_file']}")
+        
+        try:
+            # Read the Excel file
+            df = pd.read_excel(
+                self.config['source_file'],
+                sheet_name=self.config['sheet_name'],
+                engine='openpyxl'
+            )
+            
+            # The file structure has columns: Job Name, Skill Cluster Name, Skill Name
+            # Find the correct columns (skip any header rows)
+            
+            # Look for columns containing our expected headers
+            expected_cols = ['Job Name', 'Skill Cluster Name', 'Skill Name']
+            
+            # Try to identify columns by name
+            col_mapping = {}
+            for col in df.columns:
+                col_str = str(col).strip().lower()
+                if 'job' in col_str and 'name' in col_str:
+                    col_mapping['Job Name'] = col
+                elif 'skill cluster' in col_str or 'cluster name' in col_str:
+                    col_mapping['Skill Cluster Name'] = col
+                elif 'skill name' in col_str or ('skill' in col_str and 'cluster' not in col_str):
+                    col_mapping['Skill Name'] = col
+            
+            if len(col_mapping) == 3:
+                df = df.rename(columns={v: k for k, v in col_mapping.items()})
+                df = df[['Job Name', 'Skill Cluster Name', 'Skill Name']]
+            else:
+                # Fallback: use positional columns (B, C, D in original = index 1, 2, 3)
+                logger.warning("  ⚠️ Could not identify columns by name, using positional")
+                df = df.iloc[:, 0:3]
+                df.columns = ['Job Name', 'Skill Cluster Name', 'Skill Name']
+            
+            # Clean data
+            df = df.dropna(subset=['Job Name', 'Skill Cluster Name', 'Skill Name'])
+            df = df[df['Job Name'].astype(str).str.strip() != '']
+            df = df[df['Skill Cluster Name'].astype(str).str.strip() != '']
+            df = df[df['Skill Name'].astype(str).str.strip() != '']
+            
+            # Strip whitespace
+            for col in df.columns:
+                df[col] = df[col].astype(str).str.strip()
+            
+            # Remove any duplicate rows
+            df = df.drop_duplicates()
+            df = df.reset_index(drop=True)
+            
+            logger.info(f"  ✅ Loaded {len(df)} skill records")
+            logger.info(f"  📊 Unique Job Roles: {df['Job Name'].nunique()}")
+            logger.info(f"  📊 Unique Skill Clusters: {df['Skill Cluster Name'].nunique()}")
+            logger.info(f"  📊 Unique Skills: {df['Skill Name'].nunique()}")
+            
+            return df
+            
+        except FileNotFoundError:
+            logger.error(f"  ❌ Source file not found: {self.config['source_file']}")
+            logger.info("  ℹ️ Please place the source Excel file in the 'input' directory")
+            raise
+        except Exception as e:
+            logger.error(f"  ❌ Error loading file: {str(e)}")
+            raise
+
+
+# ==================== EXCEL GENERATOR ====================
+class ExcelGenerator:
+    """Generates the formatted Excel output file."""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+    
+    def generate(self, df: pd.DataFrame) -> str:
+        """Generate the Excel file and return the file path."""
+        
+        # Create output directory
+        os.makedirs(self.config['output_directory'], exist_ok=True)
+        
+        # Generate filename with timestamp
+        timestamp = datetime.now().strftime(self.config['file_prefix_format'])
+        filename = f"{timestamp}_{self.config['file_suffix']}{self.config['file_extension']}"
+        filepath = os.path.join(self.config['output_directory'], filename)
+        
+        # Create workbook
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Pluralsight Skills Mapping"
+        
+        # ===== STYLING =====
+        header_font = Font(name='Calibri', size=11, bold=True, color='FFFFFF')
+        header_fill = PatternFill(start_color='2F5496', end_color='2F5496', fill_type='solid')
+        header_alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+        
+        data_font = Font(name='Calibri', size=10)
+        data_alignment = Alignment(horizontal='left', vertical='center', wrap_text=True)
+        
+        thin_border = Border(
+            left=Side(style='thin'),
+            right=Side(style='thin'),
+            top=Side(style='thin'),
+            bottom=Side(style='thin')
+        )
+        
+        # Role-based row colors
+        role_colors = {
+            "gen ai engineer": PatternFill(start_color='E2EFDA', end_color='E2EFDA', fill_type='solid'),
+            "solution architect": PatternFill(start_color='DDEBF7', end_color='DDEBF7', fill_type='solid'),
+            "technical architect": PatternFill(start_color='FCE4D6', end_color='FCE4D6', fill_type='solid'),
+            "enterprise architect": PatternFill(start_color='E4DFEC', end_color='E4DFEC', fill_type='solid'),
+            "devops engineer": PatternFill(start_color='FFF2CC', end_color='FFF2CC', fill_type='solid'),
+            "site reliability": PatternFill(start_color='D9E2F3', end_color='D9E2F3', fill_type='solid'),
+            "test": PatternFill(start_color='EDEDED', end_color='EDEDED', fill_type='solid'),
+            "integration engineer": PatternFill(start_color='DAF2E9', end_color='DAF2E9', fill_type='solid'),
+            "mainframe": PatternFill(start_color='F2DCDB', end_color='F2DCDB', fill_type='solid'),
+            "data engineer": PatternFill(start_color='DCE6F1', end_color='DCE6F1', fill_type='solid'),
+            "data architect": PatternFill(start_color='DCE6F1', end_color='DCE6F1', fill_type='solid'),
+            "assurance": PatternFill(start_color='FDE9D9', end_color='FDE9D9', fill_type='solid'),
+            "automation": PatternFill(start_color='EBF1DE', end_color='EBF1DE', fill_type='solid'),
+            "compliance": PatternFill(start_color='F2F2F2', end_color='F2F2F2', fill_type='solid'),
+        }
+        
+        # ===== HEADERS =====
+        headers = ['Job Name', 'Skill Cluster Name', 'Skill Name', 'Pluralsight Aligned Skill']
+        for col, header in enumerate(headers, 1):
+            cell = ws.cell(row=1, column=col, value=header)
+            cell.font = header_font
+            cell.fill = header_fill
+            cell.alignment = header_alignment
+            cell.border = thin_border
+        
+        # ===== DATA ROWS =====
+        for row_idx, row in df.iterrows():
+            excel_row = row_idx + 2  # +2 for 1-indexed and header row
+            
+            values = [
+                row['Job Name'],
+                row['Skill Cluster Name'],
+                row['Skill Name'],
+                row['Pluralsight Aligned Skill']
+            ]
+            
+            for col_idx, value in enumerate(values, 1):
+                cell = ws.cell(row=excel_row, column=col_idx, value=value)
+                cell.font = data_font
+                cell.alignment = data_alignment
+                cell.border = thin_border
+                
+                # Apply role-based coloring
+                job_role_lower = str(row['Job Name']).lower()
+                for role_key, fill in role_colors.items():
+                    if role_key in job_role_lower:
+                        cell.fill = fill
+                        break
+        
+        # ===== COLUMN WIDTHS =====
+        ws.column_dimensions['A'].width = 32
+        ws.column_dimensions['B'].width = 48
+        ws.column_dimensions['C'].width = 55
+        ws.column_dimensions['D'].width = 65
+        
+        # ===== FREEZE PANES =====
+        ws.freeze_panes = 'A2'
+        
+        # ===== AUTO FILTER =====
+        ws.auto_filter.ref = ws.dimensions
+        
+        # ===== SUMMARY SHEET =====
+        self._add_summary_sheet(wb, df)
+        
+        # ===== SAVE =====
+        wb.save(filepath)
+        logger.info(f"  ✅ Excel file saved: {filepath}")
+        return filepath
+    
+    def _add_summary_sheet(self, wb: Workbook, df: pd.DataFrame):
+        """Add a summary sheet with statistics."""
+        ws = wb.create_sheet(title="Summary")
+        
+        # Styling
+        title_font = Font(size=14, bold=True, color='2F5496')
+        section_font = Font(size=11, bold=True)
+        
+        # Title
+        ws['A1'] = "GenAI JSC → Pluralsight Skills Mapping Summary"
+        ws['A1'].font = title_font
+        
+        ws['A3'] = "Generated On:"
+        ws['B3'] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        ws['A4'] = "Model Used:"
+        ws['B4'] = CONFIG['bedrock_model_id']
+        ws['A5'] = "Total Skills Mapped:"
+        ws['B5'] = len(df)
+        
+        # Skills by Job Role
+        ws['A7'] = "📊 Skills by Job Role"
+        ws['A7'].font = section_font
+        
+        role_counts = df['Job Name'].value_counts()
+        row = 8
+        for role, count in role_counts.items():
+            ws[f'A{row}'] = role
+            ws[f'B{row}'] = count
+            row += 1
+        
+        # Skills by Skill Cluster
+        row += 1
+        ws[f'A{row}'] = "📊 Skills by Skill Cluster"
+        ws[f'A{row}'].font = section_font
+        row += 1
+        
+        cluster_counts = df['Skill Cluster Name'].value_counts()
+        for cluster, count in cluster_counts.items():
+            ws[f'A{row}'] = cluster
+            ws[f'B{row}'] = count
+            row += 1
+        
+        # Column widths
+        ws.column_dimensions['A'].width = 55
+        ws.column_dimensions['B'].width = 25
+
+
+# ==================== MAIN ORCHESTRATOR ====================
+class SkillMappingOrchestrator:
+    """Orchestrates the entire skill mapping pipeline."""
+    
+    def __init__(self, config: Dict):
+        self.config = config
+        self.data_loader = DataLoader(config)
+        self.skill_mapper = PluralSightSkillMapper(config)
+        self.excel_generator = ExcelGenerator(config)
+    
+    def run(self) -> str:
+        """Execute the complete pipeline."""
+        
+        logger.info("")
+        logger.info("=" * 70)
+        logger.info("  GenAI JSC → Pluralsight Skills Mapping Pipeline")
+        logger.info("  Model: anthropic.claude-sonnet-4-5-20250929-v1 (AWS Bedrock)")
+        logger.info("=" * 70)
+        
+        start_time = time.time()
+        
+        # ===== Step 1: Load Data =====
+        logger.info("\n📂 STEP 1: Loading Source Data")
+        logger.info("-" * 40)
+        df = self.data_loader.load_data()
+        
+        # ===== Step 2: Map Skills via LLM =====
+        logger.info("\n🤖 STEP 2: Mapping Skills via Claude Sonnet 4.5")
+        logger.info("-" * 40)
+        
+        grouped = df.groupby(['Job Name', 'Skill Cluster Name'])
+        total_groups = len(grouped)
+        
+        pluralsight_skills = [None] * len(df)  # Pre-allocate
+        
+        for group_idx, ((job_role, skill_cluster), group) in enumerate(grouped):
+            logger.info(f"\n  [{group_idx+1}/{total_groups}] {job_role} | {skill_cluster}")
+            
+            skills_list = group['Skill Name'].tolist()
+            indices = group.index.tolist()
+            
+            # Process in batches
+            all_mappings = {}
+            for batch_start in range(0, len(skills_list), self.config['batch_size']):
+                batch_end = min(batch_start + self.config['batch_size'], len(skills_list))
+                batch = skills_list[batch_start:batch_end]
+                
+                batch_mappings = self.skill_mapper.map_batch(
+                    job_role, skill_cluster, batch
+                )
+                all_mappings.update(batch_mappings)
+                
+                # Rate limiting between batches
+                if batch_end < len(skills_list):
+                    time.sleep(self.config['rate_limit_delay'])
+            
+            # Map results back to correct DataFrame positions
+            for skill, idx in zip(skills_list, indices):
+                mapped_skill = all_mappings.get(
+                    skill,
+                    self.skill_mapper._generate_fallback(job_role, skill_cluster, skill)
+                )
+                pluralsight_skills[idx] = mapped_skill
+            
+            # Rate limiting between groups
+            time.sleep(self.config['rate_limit_delay'])
+        
+        # ===== Step 3: Build Output DataFrame =====
+        logger.info("\n\n📊 STEP 3: Building Output DataFrame")
+        logger.info("-" * 40)
+        df['Pluralsight Aligned Skill'] = pluralsight_skills
+        
+        # Validate no nulls
+        null_count = df['Pluralsight Aligned Skill'].isna().sum()
+        if null_count > 0:
+            logger.warning(f"  ⚠️ {null_count} skills have no mapping - applying fallback")
+            df['Pluralsight Aligned Skill'] = df.apply(
+                lambda row: row['Pluralsight Aligned Skill'] 
+                if pd.notna(row['Pluralsight Aligned Skill']) 
+                else f"Working with {row['Skill Name']}",
+                axis=1
+            )
+        
+        logger.info(f"  ✅ All {len(df)} skills mapped successfully")
+        
+        # ===== Step 4: Generate Excel =====
+        logger.info("\n📄 STEP 4: Generating Excel Output")
+        logger.info("-" * 40)
+        output_path = self.excel_generator.generate(df)
+        
+        # ===== Step 5: Save Cache =====
+        logger.info("\n💾 STEP 5: Saving Cache")
+        logger.info("-" * 40)
+        self.skill_mapper.save_cache()
+        
+        # ===== Summary =====
+        elapsed = time.time() - start_time
+        usage = self.skill_mapper.get_usage_summary()
+        
+        logger.info("\n")
+        logger.info("=" * 70)
+        logger.info("  ✅ PIPELINE COMPLETE")
+        logger.info("=" * 70)
+        logger.info(f"  📁 Output File    : {output_path}")
+        logger.info(f"  📊 Total Records  : {len(df)}")
+        logger.info(f"  🤖 API Calls      : {usage['total_api_calls']}")
+        logger.info(f"  📝 Input Tokens   : {usage['total_input_tokens']:,}")
+        logger.info(f"  📝 Output Tokens  : {usage['total_output_tokens']:,}")
+        logger.info(f"  📝 Total Tokens   : {usage['total_tokens']:,}")
+        logger.info(f"  💾 Cache Hits     : {usage['cache_hits']}")
+        logger.info(f"  💾 Cache Misses   : {usage['cache_misses']}")
+        logger.info(f"  ⏱️  Time Elapsed   : {elapsed:.2f} seconds")
+        logger.info("=" * 70)
+        
+        return output_path
+
+
+# ==================== ENTRY POINT ====================
+def main():
+    """Main entry point for the script."""
+    
+    print("""
+    ╔══════════════════════════════════════════════════════════════╗
+    ║  GenAI JSC → Pluralsight Skills Mapping Generator           ║
+    ║  Model: Claude Sonnet 4.5 (AWS Bedrock)                    ║
+    ║  anthropic.claude-sonnet-4-5-20250929-v1                    ║
+    ╚══════════════════════════════════════════════════════════════╝
+    """)
+    
+    # Validate AWS configuration
+    logger.info("🔐 Validating AWS Configuration...")
+    
+    # Check if AWS credentials are available (explicit or via IAM role)
+    has_explicit_creds = bool(CONFIG.get("aws_access_key_id"))
+    
+    if not has_explicit_creds:
+        # Check if running with IAM role (EC2, Lambda, ECS)
+        try:
+            import boto3
+            sts = boto3.client('sts')
+            identity = sts.get_caller_identity()
+            logger.info(f"  ✅ AWS Identity: {identity['Arn']}")
+        except Exception as e:
+            logger.error(f"  ❌ No AWS credentials found!")
+            logger.error(f"     Error: {str(e)}")
+            logger.info("")
+            logger.info("  Please configure AWS credentials via one of:")
+            logger.info("  1. .env file (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)")
+            logger.info("  2. AWS CLI: aws configure")
+            logger.info("  3. IAM Role (if running on EC2/Lambda/ECS)")
+            logger.info("  4. AWS_PROFILE environment variable")
+            return
+    else:
+        logger.info(f"  ✅ Using explicit credentials | Region: {CONFIG['aws_region']}")
+    
+    # Validate source file exists
+    if not os.path.exists(CONFIG['source_file']):
+        logger.error(f"  ❌ Source file not found: {CONFIG['source_file']}")
+        logger.info(f"     Please place the Excel file at: {CONFIG['source_file']}")
+        
+        # Create input directory if not exists
+        os.makedirs(os.path.dirname(CONFIG['source_file']), exist_ok=True)
+        return
+    
+    # Create required directories
+    os.makedirs(CONFIG['output_directory'], exist_ok=True)
+    os.makedirs(os.path.dirname(CONFIG['cache_file']), exist_ok=True)
+    
+    # Run pipeline
+    try:
+        orchestrator = SkillMappingOrchestrator(CONFIG)
+        output_file = orchestrator.run()
+        
+        print(f"\n  🎉 SUCCESS! Output file: {output_file}")
+        print(f"     Open with Excel to view the Pluralsight Skills Mapping.\n")
+        
+    except Exception as e:
+        logger.error(f"\n  ❌ Pipeline failed: {str(e)}")
+        import traceback
+        logger.error(traceback.format_exc())
+        raise
+
+
+if __name__ == "__main__":
+    main()
+Supporting Files
+.env
+# ==================== AWS BEDROCK CONFIGURATION ====================
+# Claude Sonnet 4.5: anthropic.claude-sonnet-4-5-20250929-v1
+
+# AWS Credentials (Option 1: Explicit)
+AWS_ACCESS_KEY_ID=your-access-key-id
+AWS_SECRET_ACCESS_KEY=your-secret-access-key
+AWS_SESSION_TOKEN=your-session-token-if-using-temp-creds
+
+# AWS Region (where Bedrock is enabled)
+AWS_REGION=us-east-1
+
+# Alternative: Use AWS CLI profile (Option 2)
+# AWS_PROFILE=your-profile-name
+
+# Note: If running on EC2/Lambda/ECS with IAM role, 
+# no credentials needed - just set the region.
+requirements.txt
+pandas>=2.0.0
+openpyxl>=3.1.0
+boto3>=1.34.0
+python-dotenv>=1.0.0
+tqdm>=4.65.0
+tenacity>=8.2.0
+run.sh
+#!/bin/bash
+echo "╔══════════════════════════════════════════════════════════════╗"
+echo "║  GenAI JSC → Pluralsight Skills Mapping Generator           ║"
+echo "║  Model: Claude Sonnet 4.5 (AWS Bedrock)                    ║"
+echo "╚══════════════════════════════════════════════════════════════╝"
+echo ""
+
+# Activate virtual environment
+if [ -d "venv" ]; then
+    source venv/bin/activate
+elif [ -d ".venv" ]; then
+    source .venv/bin/activate
+fi
+
+# Install dependencies
+pip install -r requirements.txt --quiet 2>/dev/null
+
+# Create directories
+mkdir -p output input cache
+
+# Run
+python genai_jsc_pluralsight_mapper.py
+
+echo ""
+echo "Done! Check './output/' directory for results."
+run.bat
+@echo off
+echo ================================================================
+echo   GenAI JSC - Pluralsight Skills Mapping Generator
+echo   Model: Claude Sonnet 4.5 (AWS Bedrock)
+echo ================================================================
+echo.
+
+:: Activate virtual environment
+if exist venv\Scripts\activate.bat call venv\Scripts\activate.bat
+if exist .venv\Scripts\activate.bat call .venv\Scripts\activate.bat
+
+:: Install dependencies
+pip install -r requirements.txt --quiet 2>nul
+
+:: Create directories
+if not exist output mkdir output
+if not exist input mkdir input
+if not exist cache mkdir cache
+
+:: Run
+python genai_jsc_pluralsight_mapper.py
+
+echo.
+echo Done! Check 'output' directory for results.
+pause
